@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Diamond Store - 30% Discount</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0b0f1a; color: white; overflow-x: hidden; }
+        .gradient-text { background: linear-gradient(to right, #fbbf24, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-bg { background: #161c2d; border: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer; }
+        .btn-gold { background: linear-gradient(to right, #f59e0b, #d97706); transition: 0.3s; }
+        .btn-gold:hover { transform: scale(1.05); filter: brightness(1.2); }
+        #paymentModal { z-index: 9999; }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <header class="text-center py-10 px-4">
+        <h1 class="text-5xl font-black gradient-text tracking-tighter mb-2 italic">AS DIAMOND STORE</h1>
+        <p class="text-gray-400 font-bold uppercase tracking-widest text-sm">Get Flat <span class="text-yellow-500 underline">30% Discount</span> on All Packs</p>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
+        
+        <div class="card-bg p-5 rounded-2xl text-center" onclick="openModal(56, '100 Diamonds')">
+            <h3 class="text-lg font-bold">100 Diamonds</h3>
+            <p class="text-gray-500 line-through text-xs">₹80</p>
+            <p class="text-2xl font-black">₹56</p>
+            <button class="mt-3 w-full btn-gold text-black py-2 rounded-xl font-bold text-sm uppercase">Buy Now</button>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl text-center" onclick="openModal(175, '310 Diamonds')">
+            <h3 class="text-lg font-bold">310 Diamonds</h3>
+            <p class="text-gray-500 line-through text-xs">₹250</p>
+            <p class="text-2xl font-black">₹175</p>
+            <button class="mt-3 w-full btn-gold text-black py-2 rounded-xl font-bold text-sm uppercase">Buy Now</button>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl text-center" onclick="openModal(280, '520 Diamonds')">
+            <h3 class="text-lg font-bold">520 Diamonds</h3>
+            <p class="text-gray-500 line-through text-xs">₹400</p>
+            <p class="text-2xl font-black">₹280</p>
+            <button class="mt-3 w-full btn-gold text-black py-2 rounded-xl font-bold text-sm uppercase">Buy Now</button>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl text-center" onclick="openModal(560, '1060 Diamonds')">
+            <h3 class="text-lg font-bold">1060 Diamonds</h3>
+            <p class="text-gray-500 line-through text-xs">₹800</p>
+            <p class="text-2xl font-black">₹560</p>
+            <button class="mt-3 w-full btn-gold text-black py-2 rounded-xl font-bold text-sm uppercase">Buy Now</button>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl text-center" onclick="openModal(1120, '2180 Diamonds')">
+            <h3 class="text-lg font-bold">2180 Diamonds</h3>
+            <p class="text-gray-500 line-through text-xs">₹1600</p>
+            <p class="text-2xl font-black">₹1120</p>
+            <button class="mt-3 w-full btn-gold text-black py-2 rounded-xl font-bold text-sm uppercase">Buy Now</button>
+        </div>
+
+        <div class="card-bg p-5 rounded-2xl text-center border-2 border-yellow-500 relative" onclick="openModal(2800, '5600 Diamonds')">
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-500 text-black text-[10px] font-black px-3 py-1 rounded-full uppercase">Mega Offer</span>
+            <h3 class="text-lg font-bold">5600 Diamonds</h3>
+            <p class="text-gray-500 line-through text-xs">₹4000</p>
+            <p class="text-3xl font-black text-white">₹2800</p>
+            <button class="mt-3 w-full bg-white text-black py-2 rounded-xl font-bold text-sm uppercase">Buy Now</button>
+        </div>
+
+    </div>
+
+    <div id="paymentModal" class="hidden fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center p-4">
+        <div class="bg-gray-900 max-w-sm w-full p-8 rounded-3xl border border-yellow-500/50 text-center">
+            
+            <div id="uidStep">
+                <h2 class="text-2xl font-black mb-1 italic">AS STORE</h2>
+                <p id="selectedPackText" class="text-yellow-500 font-bold mb-6 text-sm"></p>
+                <div class="text-left mb-6">
+                    <label class="text-[10px] text-gray-500 font-bold ml-1 uppercase tracking-widest">Player UID</label>
+                    <input id="playerUid" type="number" placeholder="Enter Game UID" class="w-full p-4 mt-1 rounded-2xl bg-gray-800 border border-gray-700 text-center text-xl font-bold outline-none focus:border-yellow-500">
+                </div>
+                <button onclick="showQR()" class="w-full btn-gold text-black py-4 rounded-2xl font-black text-lg shadow-lg uppercase">Continue</button>
+                <button onclick="closeModal()" class="mt-4 text-gray-500 font-bold text-xs uppercase tracking-widest">Cancel</button>
+            </div>
+
+            <div id="qrStep" class="hidden">
+                <h2 class="text-xl font-bold mb-4 uppercase italic">Scan & Pay</h2>
+                <div class="bg-white p-3 rounded-2xl inline-block mb-4">
+                    <img id="qrImg" src="" alt="QR Code" class="w-48 h-48 mx-auto">
+                </div>
+                <p class="text-2xl font-black text-white mb-4 italic">Price: <span id="finalAmount" class="text-yellow-500"></span></p>
+                
+                <div class="text-left mb-6">
+                    <label class="text-[10px] text-gray-400 font-bold ml-1 uppercase">UTR / Transaction ID (12 Digit)</label>
+                    <input id="txnId" type="text" maxlength="12" placeholder="Ex: 4056XXXXXXXX" class="w-full p-3 mt-1 rounded-xl bg-gray-800 border border-gray-700 text-center text-lg font-bold outline-none focus:border-green-500 text-green-400">
+                </div>
+
+                <button onclick="submitOrder()" class="w-full bg-green-600 hover:bg-green-700 py-4 rounded-xl font-black text-lg uppercase shadow-lg shadow-green-900/20">Submit Payment</button>
+            </div>
+
+            <div id="successStep" class="hidden py-4">
+                <div class="text-6xl mb-4">⭐</div>
+                <h2 class="text-3xl font-black text-yellow-500 mb-4 italic uppercase tracking-tighter">CONGRATULATIONS!</h2>
+                <div class="bg-gray-800 p-4 rounded-2xl text-xs text-left text-gray-300 leading-relaxed border border-gray-700">
+                    <p class="font-bold text-white mb-2 uppercase text-center text-[10px]">Important Note:</p>
+                    If you have entered the <span class="text-green-400 font-bold">Correct UTR Number</span>, diamonds will be credited to your account within 5-10 minutes. 
+                    <br><br>
+                    However, if you have <span class="text-red-400 font-bold">Not Paid</span> or entered a <span class="text-red-400 font-bold">Wrong UTR Number</span>, diamonds will NOT be added to your account.
+                </div>
+                <button onclick="closeModal()" class="w-full mt-6 bg-yellow-500 text-black py-3 rounded-xl font-black uppercase shadow-lg">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPrice = 0;
+        const myUPI = "80904404@ybl"; 
+
+        function openModal(price, packName) {
+            currentPrice = price;
+            document.getElementById('selectedPackText').innerText = packName + " - ₹" + price;
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('uidStep').classList.remove('hidden');
+            document.getElementById('qrStep').classList.add('hidden');
+            document.getElementById('successStep').classList.add('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            document.getElementById('playerUid').value = "";
+            document.getElementById('txnId').value = "";
+        }
+
+        function showQR() {
+            const uidInput = document.getElementById('playerUid');
+            if (uidInput.value.length < 5) {
+                alert("Please enter a valid Player UID first!");
+                return;
+            }
+            document.getElementById('uidStep').classList.add('hidden');
+            document.getElementById('qrStep').classList.remove('hidden');
+            document.getElementById('finalAmount').innerText = "₹" + currentPrice;
+            
+            const upiUrl = `upi://pay?pa=${myUPI}&pn=AS_Diamond_Store&am=${currentPrice}&cu=INR&tn=UID_${uidInput.value}`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiUrl)}`;
+            document.getElementById('qrImg').src = qrUrl;
+        }
+
+        function submitOrder() {
+            const txn = document.getElementById('txnId').value;
+            if (txn.length < 12) {
+                alert("Invalid UTR! Please enter 12 digit Transaction ID.");
+                return;
+            }
+            document.getElementById('qrStep').classList.add('hidden');
+            document.getElementById('successStep').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
